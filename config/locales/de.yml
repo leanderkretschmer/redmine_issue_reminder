@@ -3,13 +3,8 @@ de:
     mail_subject: "Ticket-Erinnerung (%{count})"
     mail_greeting: "Hallo %{name},"
     mail_intro: "Das ist eine Erinnerung für Tickets mit Termin %{time}:"
-    settings:
-      custom_field: "Reminder-Custom-Field"
-      mode: "Eingabemodus"
-      mode_date_time: "Datum + Uhrzeit"
-      mode_date_only: "Nur Datum (Versand zur Standarduhrzeit)"
-      default_time: "Standarduhrzeit (HH:MM)"
-      recipients: "Empfänger"
-      recipients_assignee: "Nur Zugewiesene"
-      recipients_author: "Nur Author"
-      recipients_both: "Author + Zugewiesene"
+    status:
+      ok: "Custom Field gefunden: %{name} (#%{id})."
+      missing: "Fehler: Issue-Custom-Field \"%{name}\" nicht gefunden."
+      wrong_type: "Fehler: \"%{name}\" ist kein Datumsfeld (ist: %{type})."
+      behavior: "Dieses Plugin nutzt das Issue-Custom-Field \"Erinnerung\" (Typ: Datum) und versendet Erinnerungen täglich um 03:00 Uhr (Server-Zeitzone)."

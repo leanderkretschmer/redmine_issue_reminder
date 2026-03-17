@@ -3,13 +3,8 @@ en:
     mail_subject: "Issue reminder (%{count})"
     mail_greeting: "Hello %{name},"
     mail_intro: "This is a reminder for issues scheduled at %{time}:"
-    settings:
-      custom_field: "Reminder custom field"
-      mode: "Input mode"
-      mode_date_time: "Date + time"
-      mode_date_only: "Date only (send at default time)"
-      default_time: "Default send time (HH:MM)"
-      recipients: "Recipients"
-      recipients_assignee: "Assignee only"
-      recipients_author: "Author only"
-      recipients_both: "Author + assignee"
+    status:
+      ok: "Custom field found: %{name} (#%{id})."
+      missing: "Error: Issue custom field \"%{name}\" not found."
+      wrong_type: "Error: \"%{name}\" is not a date field (is: %{type})."
+      behavior: "This plugin uses the Issue custom field \"Erinnerung\" (type: Date) and sends reminders daily at 03:00 (server time zone)."

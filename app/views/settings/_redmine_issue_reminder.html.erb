@@ -1,38 +1,12 @@
 <fieldset class="box tabular">
-  <p>
-    <label><%= I18n.t('redmine_issue_reminder.settings.custom_field') %></label>
-    <% custom_fields = IssueCustomField.respond_to?(:sorted) ? IssueCustomField.sorted : IssueCustomField.order(:name) %>
-    <%= select_tag 'settings[custom_field_id]',
-      options_for_select([['', '']] + custom_fields.map { |cf| ["#{cf.name} (##{cf.id})", cf.id.to_s] }, @settings['custom_field_id'].to_s) %>
-  </p>
+  <% custom_field = RedmineIssueReminder.reminder_custom_field %>
+  <% if custom_field.nil? %>
+    <p class="error"><%= I18n.t('redmine_issue_reminder.status.missing', name: RedmineIssueReminder::CUSTOM_FIELD_NAME) %></p>
+  <% elsif custom_field.field_format.to_s != 'date' %>
+    <p class="error"><%= I18n.t('redmine_issue_reminder.status.wrong_type', name: RedmineIssueReminder::CUSTOM_FIELD_NAME, type: custom_field.field_format.to_s) %></p>
+  <% else %>
+    <p class="info"><%= I18n.t('redmine_issue_reminder.status.ok', name: custom_field.name, id: custom_field.id) %></p>
+  <% end %>
 
-  <p>
-    <label><%= I18n.t('redmine_issue_reminder.settings.mode') %></label>
-    <%= select_tag 'settings[mode]',
-      options_for_select(
-        [
-          [I18n.t('redmine_issue_reminder.settings.mode_date_time'), 'date_time'],
-          [I18n.t('redmine_issue_reminder.settings.mode_date_only'), 'date_only']
-        ],
-        (@settings['mode'] || 'date_time').to_s
-      ) %>
-  </p>
-
-  <p>
-    <label><%= I18n.t('redmine_issue_reminder.settings.default_time') %></label>
-    <%= text_field_tag 'settings[default_time]', (@settings['default_time'] || '03:00').to_s, size: 6 %>
-  </p>
-
-  <p>
-    <label><%= I18n.t('redmine_issue_reminder.settings.recipients') %></label>
-    <%= select_tag 'settings[recipients]',
-      options_for_select(
-        [
-          [I18n.t('redmine_issue_reminder.settings.recipients_assignee'), 'assignee'],
-          [I18n.t('redmine_issue_reminder.settings.recipients_author'), 'author'],
-          [I18n.t('redmine_issue_reminder.settings.recipients_both'), 'both']
-        ],
-        (@settings['recipients'] || 'assignee').to_s
-      ) %>
-  </p>
+  <p><%= I18n.t('redmine_issue_reminder.status.behavior') %></p>
 </fieldset>

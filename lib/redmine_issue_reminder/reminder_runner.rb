@@ -4,20 +4,16 @@ module RedmineIssueReminder
   class ReminderRunner
     class << self
       def call(now: Time.zone.now)
-        custom_field_id = RedmineIssueReminder.settings['custom_field_id'].to_i
-        return if custom_field_id <= 0
-
-        mode = (RedmineIssueReminder.settings['mode'] || 'date_time').to_s
-        default_time = (RedmineIssueReminder.settings['default_time'] || '03:00').to_s
-        recipients_mode = (RedmineIssueReminder.settings['recipients'] || 'assignee').to_s
-
-        default_hour, default_minute = parse_time_of_day(default_time)
-        custom_field = IssueCustomField.where(id: custom_field_id).first
+        custom_field = RedmineIssueReminder.reminder_custom_field
         return unless custom_field
+        return unless custom_field.field_format.to_s == 'date'
+
+        default_hour = 3
+        default_minute = 0
+        recipients_mode = 'both'
 
         due = collect_due_issues(
-          custom_field_id: custom_field_id,
-          mode: mode,
+          custom_field_id: custom_field.id,
           default_hour: default_hour,
           default_minute: default_minute,
           now: now
@@ -29,14 +25,7 @@ module RedmineIssueReminder
 
       private
 
-      def parse_time_of_day(value)
-        m = value.to_s.strip.match(/\A(\d{1,2}):(\d{2})\z/)
-        hour = (m ? m[1].to_i : 3)
-        minute = (m ? m[2].to_i : 0)
-        [hour.clamp(0, 23), minute.clamp(0, 59)]
-      end
-
-      def collect_due_issues(custom_field_id:, mode:, default_hour:, default_minute:, now:)
+      def collect_due_issues(custom_field_id:, default_hour:, default_minute:, now:)
         issues = Issue.open
           .joins(:custom_values)
           .where(custom_values: { custom_field_id: custom_field_id })
@@ -46,7 +35,7 @@ module RedmineIssueReminder
         due = []
         issues.find_each(batch_size: 200) do |issue|
           raw = extract_custom_value(issue, custom_field_id)
-          remind_at = compute_remind_at(raw, mode: mode, default_hour: default_hour, default_minute: default_minute)
+          remind_at = compute_remind_at(raw, default_hour: default_hour, default_minute: default_minute)
           next unless remind_at
           next unless remind_at <= now
 
@@ -61,33 +50,18 @@ module RedmineIssueReminder
         cv&.value
       end
 
-      def compute_remind_at(raw, mode:, default_hour:, default_minute:)
+      def compute_remind_at(raw, default_hour:, default_minute:)
         value = raw.to_s.strip
         return nil if value.empty?
 
-        if mode == 'date_only'
-          date = parse_date(value)
-          return nil unless date
-          Time.zone.local(date.year, date.month, date.day, default_hour, default_minute)
-        else
-          dt = parse_datetime(value)
-          return dt if dt
-          date = parse_date(value)
-          return nil unless date
-          Time.zone.local(date.year, date.month, date.day, default_hour, default_minute)
-        end
+        date = parse_date(value)
+        return nil unless date
+        Time.zone.local(date.year, date.month, date.day, default_hour, default_minute)
       end
 
       def parse_date(value)
         return value if value.is_a?(Date)
         Date.parse(value)
-      rescue ArgumentError, TypeError
-        nil
-      end
-
-      def parse_datetime(value)
-        return value if value.is_a?(Time)
-        Time.zone.parse(value)
       rescue ArgumentError, TypeError
         nil
       end
