@@ -1,0 +1,15 @@
+de:
+  redmine_issue_reminder:
+    mail_subject: "Ticket-Erinnerung (%{count})"
+    mail_greeting: "Hallo %{name},"
+    mail_intro: "Das ist eine Erinnerung für Tickets mit Termin %{time}:"
+    settings:
+      custom_field: "Reminder-Custom-Field"
+      mode: "Eingabemodus"
+      mode_date_time: "Datum + Uhrzeit"
+      mode_date_only: "Nur Datum (Versand zur Standarduhrzeit)"
+      default_time: "Standarduhrzeit (HH:MM)"
+      recipients: "Empfänger"
+      recipients_assignee: "Nur Zugewiesene"
+      recipients_author: "Nur Author"
+      recipients_both: "Author + Zugewiesene"

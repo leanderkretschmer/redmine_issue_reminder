@@ -1,0 +1,9 @@
+<%= I18n.t('redmine_issue_reminder.mail_greeting', name: @user.name) %>
+
+<%= I18n.t('redmine_issue_reminder.mail_intro', time: format_time(@remind_at)) %>
+
+<% @issues.each do |issue| %>
+<%= "[#{issue.project.name}] #{issue.tracker.name} ##{issue.id}: #{issue.subject}" %>
+<%= "#{issue.status.name} / #{issue.priority.name}#{issue.due_date ? " / #{format_date(issue.due_date)}" : ""}" %>
+<%= issue_url(issue) %>
+<% end %>

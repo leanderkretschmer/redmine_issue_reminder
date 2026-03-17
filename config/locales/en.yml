@@ -1,0 +1,15 @@
+en:
+  redmine_issue_reminder:
+    mail_subject: "Issue reminder (%{count})"
+    mail_greeting: "Hello %{name},"
+    mail_intro: "This is a reminder for issues scheduled at %{time}:"
+    settings:
+      custom_field: "Reminder custom field"
+      mode: "Input mode"
+      mode_date_time: "Date + time"
+      mode_date_only: "Date only (send at default time)"
+      default_time: "Default send time (HH:MM)"
+      recipients: "Recipients"
+      recipients_assignee: "Assignee only"
+      recipients_author: "Author only"
+      recipients_both: "Author + assignee"
