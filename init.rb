@@ -2,11 +2,10 @@ require_relative 'lib/redmine_issue_reminder'
 
 Redmine::Plugin.register :redmine_issue_reminder do
   name 'Redmine Issue Reminder'
-  author 'ChatGPT'
+  author 'Leander Kretschmer'
+  author_url 'https://github.com/leanderkretschmer/redmine_issue_reminder'
   description 'Sends issue reminders based on a custom field date/time.'
-  version '0.1.0'
-  url 'https://example.invalid'
-  author_url 'https://example.invalid'
+  version '0.0.2'
 
   settings(
     default: {
